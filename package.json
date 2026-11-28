@@ -32,8 +32,9 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "prepublishOnly": "pnpm lint && pnpm test && pnpm build",
+    "prepublishOnly": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "lint": "oxlint src/ test/",
+    "typecheck": "tsc -p tsconfig.test.json",
     "test": "vitest run"
   },
   "devDependencies": {
