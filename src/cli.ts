@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { scaffold } from './scaffold.js';
 import { createRequire } from 'node:module';
+import { runtimeAdvice } from './runtime-advice.js';
 
 const usage = `Usage: npx create-salnor-app <project-name> [--no-env]\n\nOptions:\n  --help     Show this help\n  --version  Show the CLI version\n  --no-env   Do not copy .env.example to .env`;
 const args = process.argv.slice(2);
@@ -20,6 +21,7 @@ if (args.includes('--help') || args.includes('-h')) {
       const directory = await scaffold({ env: !args.includes('--no-env'), projectName: positional[0] });
       console.log(`Created ${directory}`);
       console.log('\nNext steps:');
+      for (const message of await runtimeAdvice(process.versions.node, process.env.PATH ?? '')) console.log(message);
       console.log(`  cd ${positional[0]}`);
       if (args.includes('--no-env')) console.log('  Copy .env.example to .env');
       console.log('  pnpm install');

@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { rewritePackageJson, scaffold, validateProjectName } from '../src/scaffold.js';
+import { runtimeAdvice } from '../src/runtime-advice.js';
 
 describe('validateProjectName', () => {
   it('accepts an npm-safe directory name', () => expect(validateProjectName('my-api')).toBe('my-api'));
@@ -45,5 +46,13 @@ describe('scaffold', () => {
       await symlink(join(cwd, 'occupied'), join(cwd, 'linked'));
       await expect(scaffold({ cwd, projectName: 'linked', env: false })).rejects.toThrow('real directory');
     }
+  });
+});
+
+describe('runtime advice', () => {
+  it('warns when the generated app needs a newer Node or pnpm is absent', async () => {
+    const advice = await runtimeAdvice('22.0.0', '');
+    expect(advice.join(' ')).toContain('Node 26+');
+    expect(advice.join(' ')).toContain('npm install -g pnpm@12.18.0');
   });
 });
