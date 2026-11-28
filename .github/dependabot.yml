@@ -6,9 +6,30 @@ updates:
       interval: monthly
     cooldown:
       default-days: 3
+    groups:
+      nestjs:
+        patterns: ['@nestjs/*']
+      prisma:
+        patterns: ['prisma', '@prisma/*']
+      tooling:
+        patterns: ['oxlint*', 'vitest*', 'vite', 'prettier', 'tsx', 'typescript', '@types/*']
+      runtime:
+        patterns: ['*']
+    ignore:
+      - dependency-name: '@nestjs/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: prisma
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@prisma/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
     cooldown:
       default-days: 3
+    groups:
+      actions:
+        patterns: ['*']

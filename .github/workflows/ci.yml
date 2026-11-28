@@ -34,3 +34,5 @@ jobs:
       - run: pnpm build
       - run: node dist/cli.js --version
       - run: node dist/cli.js ci-smoke --no-env
+      - if: matrix.node == 26
+        run: pnpm --dir ci-smoke install --frozen-lockfile && pnpm --dir ci-smoke build
