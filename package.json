@@ -5,7 +5,6 @@
   "author": "Salnor Tech",
   "license": "MIT",
   "type": "module",
-  "packageManager": "pnpm@12.18.0",
   "bin": {
     "create-salnor-app": "./dist/cli.js"
   },
