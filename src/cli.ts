@@ -7,7 +7,7 @@ const args = process.argv.slice(2);
 if (args.includes('--help') || args.includes('-h')) {
   console.log(usage);
 } else if (args.includes('--version') || args.includes('-v')) {
-  console.log('0.1.0');
+  console.log('0.1.1');
 } else {
   const positional = args.filter((arg) => !arg.startsWith('-'));
   const unknown = args.filter((arg) => arg.startsWith('-') && arg !== '--no-env');

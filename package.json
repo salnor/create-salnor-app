@@ -1,9 +1,12 @@
 {
   "name": "create-salnor-app",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Create a Salnor Kit Lite API without Git.",
   "author": "Salnor Tech",
   "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/salnor/create-salnor-app.git" },
+  "homepage": "https://github.com/salnor/create-salnor-app#readme",
+  "bugs": { "url": "https://github.com/salnor/create-salnor-app/issues" },
   "type": "module",
   "bin": {
     "create-salnor-app": "./dist/cli.js"
@@ -14,7 +17,7 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "keywords": [
     "nestjs",
