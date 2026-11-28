@@ -1,0 +1,44 @@
+{
+  "name": "create-salnor-app",
+  "version": "0.1.0",
+  "description": "Create a Salnor Kit Lite API without Git.",
+  "author": "Salnor Tech",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "bin": {
+    "create-salnor-app": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "nestjs",
+    "starter",
+    "boilerplate",
+    "create",
+    "cli"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "oxlint src/ test/",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "tar": "8.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.10",
+    "oxlint": "1.95.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
