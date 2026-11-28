@@ -1,6 +1,6 @@
 {
   "name": "create-salnor-app",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Create a Salnor Kit Lite API without Git.",
   "author": "Salnor Tech",
   "license": "MIT",
@@ -13,6 +13,7 @@
   },
   "files": [
     "dist",
+    "template",
     "README.md",
     "LICENSE"
   ],
@@ -31,11 +32,9 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "pnpm lint && pnpm test && pnpm build",
     "lint": "oxlint src/ test/",
     "test": "vitest run"
-  },
-  "dependencies": {
-    "tar": "8.0.2"
   },
   "devDependencies": {
     "@types/node": "26.6.10",

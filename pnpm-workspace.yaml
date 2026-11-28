@@ -1,2 +1,4 @@
-minimumReleaseAgeExclude:
-  - tar@8.0.2
+minimumReleaseAge: 4320
+minimumReleaseAgeStrict: true
+overrides:
+  vite: 8.3.8

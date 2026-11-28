@@ -9,7 +9,7 @@ npm create salnor-app@latest my-api
 pnpm create salnor-app my-api
 ```
 
-The command downloads the latest Lite template from GitHub, creates a private project, writes a local `.env` by default, and never sends telemetry. Use `--no-env` to skip `.env`; use `--help` or `--version` for CLI details.
+The command uses the Lite template bundled with this CLI release, creates a private project, writes a local `.env` by default, and makes no network requests or telemetry calls. Use `--no-env` to skip `.env`; use `--help` or `--version` for CLI details.
 
 Node 22+ to run the CLI (the generated project needs Node 26 and pnpm 12). Git is not required.
 

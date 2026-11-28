@@ -1,0 +1,13 @@
+minimumReleaseAge: 4320
+minimumReleaseAgeStrict: true
+packageExtensions:
+  '@nestjs/terminus@*':
+    peerDependenciesMeta:
+      '@prisma/client':
+        optional: true
+
+allowBuilds:
+  '@scarf/scarf': false
+  '@prisma/engines': false
+  prisma: false
+  esbuild: true
