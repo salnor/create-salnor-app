@@ -3,7 +3,6 @@
 **A clean, modern NestJS 12 starter — free and MIT-licensed.**
 Node.js 26 · NestJS 12 · TypeScript 7 · pnpm 12 · Vitest · oxlint · Docker
 
-[![CI](https://github.com/salnor/salnor-kit-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/salnor/salnor-kit-lite/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Most NestJS starters stop at "hello world". Salnor Kit Lite gives you the boring production basics, done properly, so your first commit is already a solid API skeleton.
@@ -21,23 +20,14 @@ Most NestJS starters stop at "hello world". Salnor Kit Lite gives you the boring
 
 ## Quick start
 
-Create a new API without Git:
+Install dependencies and run the app:
 
 ```bash
-npx create-salnor-app my-api
-```
-
-Then run `cd my-api && pnpm install && pnpm dev`.
-
-Or clone the template directly:
-
-```bash
-git clone https://github.com/salnor/salnor-kit-lite.git my-api
-cd my-api
-cp .env.example .env
 pnpm install
 pnpm dev
 ```
+
+If `.env` is missing, first copy `.env.example` to `.env`.
 
 Open `http://localhost:3000/v1` and `http://localhost:3000/docs`.
 
@@ -63,37 +53,16 @@ test/         end-to-end tests
 docker/       production Dockerfile
 ```
 
-## Lite vs Salnor Kit
+## Upgrade to Salnor Kit
 
-Lite is the foundation. [**Salnor Kit**](https://salnor.dev/kit) is the full, tested API starter built on top of it.
-
-| | Lite (free) | [Salnor Kit](https://salnor.dev/kit) |
-| --- | :---: | :---: |
-| NestJS 12, Node 26, TypeScript 7, pnpm 12 | ✅ | ✅ |
-| Typed config, request IDs, one error shape | ✅ | ✅ |
-| Health checks, Pino, Helmet, rate limiting | ✅ | ✅ |
-| Docker, CI, Vitest, oxlint | ✅ | ✅ |
-| PostgreSQL + Prisma 7 behind repositories (documented Prisma 8 path) | — | ✅ |
-| Auth: register, login, refresh-token rotation with reuse detection | — | ✅ |
-| Email verification, password reset, account lockout | — | ✅ |
-| Sessions, "log out everywhere", audit log | — | ✅ |
-| Roles and permissions guards, user administration | — | ✅ |
-| E2E auth tests against a real PostgreSQL | — | ✅ |
-| Production compose, security checklist, deployment docs | — | ✅ |
-
-| Security | Lite | Salnor Kit |
-| --- | :---: | :---: |
-| Explicit trusted-proxy configuration | ✅ | ✅ |
-| Auth rate limits and account lockout | — | ✅ |
-| Argon2id password hashing | — | ✅ |
-| Race-safe refresh rotation and reuse detection | — | ✅ |
-| Placeholder secret rejection | — | ✅ |
-| Auth and user-administration audit events | — | ✅ |
+[Salnor Kit](https://salnor.dev/kit) adds authentication, authorization and database features.
 
 ## Contributing
+
+If this starter helped, consider starring the [repository](https://github.com/salnor/salnor-kit-lite).
 
 Issues and pull requests are welcome. Please run `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e` before opening a PR.
 
 ## License
 
-[MIT](LICENSE) © 2026 Salnor Tech · [salnor.dev](https://salnor.dev)
+[MIT](LICENSE) © 2026 Salnor Tech

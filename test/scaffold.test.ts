@@ -4,6 +4,21 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { rewritePackageJson, scaffold, validateProjectName } from '../src/scaffold.js';
 import { runtimeAdvice } from '../src/runtime-advice.js';
+import { zipFixture } from './zip-fixture.js';
+
+describe('licensed archive scaffolding', () => {
+  it('creates a private project without copying unconfigured Pro environment secrets', async () => {
+    const cwd = await mkdtemp(join(tmpdir(), 'salnor-pro-'));
+    const archive = zipFixture([
+      { name: 'salnor-kit-1.3.4/package.json', text: '{"name":"salnor-kit","version":"1.3.4"}' },
+      { name: 'salnor-kit-1.3.4/.env.example', text: 'JWT_ACCESS_SECRET=placeholder' },
+    ]);
+    const dir = await scaffold({ cwd, projectName: 'my-pro-api', env: true, archive });
+    const project = JSON.parse(await readFile(join(dir, 'package.json'), 'utf8'));
+    expect(project.name).toBe('my-pro-api'); expect(project.private).toBe(true);
+    await expect(readFile(join(dir, '.env'))).rejects.toThrow();
+  });
+});
 
 describe('validateProjectName', () => {
   it('accepts an npm-safe directory name', () => expect(validateProjectName('my-api')).toBe('my-api'));

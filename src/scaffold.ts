@@ -1,12 +1,13 @@
 import { copyFile, lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, rmdir, writeFile } from 'node:fs/promises';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { extractKitZip } from './zip.js';
 
 const template = fileURLToPath(new URL('../template/', import.meta.url));
 const maxFile = 5 * 1024 * 1024;
 const maxTotal = 50 * 1024 * 1024;
 
-export interface ScaffoldOptions { env: boolean; projectName: string; cwd?: string }
+export interface ScaffoldOptions { env: boolean; projectName: string; cwd?: string; archive?: Buffer }
 
 export function validateProjectName(value: string): string {
   if (!/^[a-z0-9][a-z0-9-]{0,213}$/.test(value) || value.endsWith('-') || /^(con|prn|aux|nul|com[0-9]|lpt[0-9])$/i.test(value)) {
@@ -67,10 +68,13 @@ export async function scaffold(options: ScaffoldOptions): Promise<string> {
   }
   const temporary = await mkdtemp(join(cwd, '.create-salnor-app-'));
   try {
-    await copyTemplate(template, temporary);
-    await rename(join(temporary, 'gitignore.template'), join(temporary, '.gitignore'));
+    if (options.archive) await extractKitZip(options.archive, temporary);
+    else {
+      await copyTemplate(template, temporary);
+      await rename(join(temporary, 'gitignore.template'), join(temporary, '.gitignore'));
+    }
     await rewritePackageJson(temporary, projectName);
-    if (options.env) {
+    if (options.env && !options.archive) {
       await requireFile(join(temporary, '.env.example'));
       await copyFile(join(temporary, '.env.example'), join(temporary, '.env'));
     }

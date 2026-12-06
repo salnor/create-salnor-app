@@ -1,0 +1,36 @@
+# Example only: replace every placeholder and review before an explicitly approved deployment.
+name = "salnor-kit-download"
+main = "src/index.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[observability]
+enabled = false
+
+[observability.logs]
+enabled = false
+invocation_logs = false
+
+[observability.traces]
+enabled = false
+
+[[r2_buckets]]
+binding = "KIT_BUCKET"
+bucket_name = "REPLACE_WITH_PRIVATE_BUCKET_NAME"
+
+[[ratelimits]]
+name = "RATE_IP"
+namespace_id = "REPLACE_WITH_UNIQUE_POSITIVE_ID"
+simple = { limit = 20, period = 60 }
+
+[[ratelimits]]
+name = "RATE_KEY"
+namespace_id = "REPLACE_WITH_ANOTHER_UNIQUE_POSITIVE_ID"
+simple = { limit = 10, period = 60 }
+
+[vars]
+KIT_OBJECT_KEY = "REPLACE_WITH_APPROVED_OBJECT_KEY"
+KIT_SHA256 = "REPLACE_WITH_APPROVED_SHA256"
+SOLO_BENEFIT_ID = "REPLACE_WITH_SOLO_BENEFIT_ID"
+TEAM_BENEFIT_ID = "REPLACE_WITH_TEAM_BENEFIT_ID"
+# Store POLAR_ACCESS_TOKEN and RATE_LIMIT_HMAC_KEY as Worker secrets, never here.
