@@ -44,9 +44,9 @@
     "check:cli": "node scripts/test-free-run.mjs"
   },
   "devDependencies": {
-    "@types/node": "26.6.10",
+    "@types/node": "26.6.11",
     "@types/yauzl": "3.4.0",
-    "oxlint": "1.95.0",
+    "oxlint": "1.96.0",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   },
